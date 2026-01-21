@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Palm Scan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+video {
+  width: 300px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+#hand-container {
+  position: relative;
+  width: 300px;
+  margin: auto;
+}
+.area {
+  position: absolute;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.area:hover {
+  background: rgba(0,123,255,0.3);
+}
+#hasil {
+  margin-top: 15px;
+  font-weight: bold;
+}
+button {
+  padding: 6px 10px;
+  margin: 4px;
+  border: none;
+  border-radius: 6px;
+  background: #007bff;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PILIH BAHASA -->
+<button onclick="setLang('id')">🇮🇩</button>
+<button onclick="setLang('en')">🇬🇧</button>
+
+<h2 id="judul">Scan Telapak Tangan</h2>
+<p id="pilih">Arahkan telapak tangan ke kamera</p>
+
+<!-- KAMERA LIVE -->
+<video id="camera" autoplay playsinline></video>
+
+<h3>Sentuh bagian yang sakit</h3>
+
+<div id="hand-container">
+  <div class="area" style="top:80px;left:40px;width:40px;height:40px;" onclick="info('thumb')"></div>
+  <div class="area" style="top:50px;left:90px;width:40px;height:40px;" onclick="info('index')"></div>
+  <div class="area" style="top:120px;left:130px;width:50px;height:50px;" onclick="info('center')"></div>
+  <div class="area" style="top:180px;left:120px;width:60px;height:40px;" onclick="info('base')"></div>
+  <div class="area" style="top:90px;left:200px;width:40px;height:40px;" onclick="info('pinky')"></div>
+  <div class="area" style="top:230px;left:120px;width:70px;height:40px;" onclick="info('wrist')"></div>
+</div>
+
+<p id="hasil"></p>
+<p id="peringatan"></p>
+
+<script>
+/* AKTIFKAN KAMERA */
+navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+.then(stream => {
+  document.getElementById("camera").srcObject = stream;
+})
+.catch(() => {
+  alert("Izin kamera ditolak atau tidak tersedia");
+});
+
+let lang = "id";
+
+const data = {
+  id: {
+    judul: "Scan Telapak Tangan",
+    pilih: "Arahkan telapak tangan ke kamera",
+    peringatan: "⚠️ Edukasi saja, bukan diagnosis medis.",
+    info: {
+      thumb: "Nyeri ibu jari: terlalu sering menggunakan HP atau peradangan tendon.",
+      index: "Nyeri telunjuk: tekanan berulang atau kelelahan sendi.",
+      center: "Nyeri tengah telapak: otot tegang atau aktivitas berat.",
+      base: "Nyeri pangkal telapak: posisi genggaman yang salah.",
+      pinky: "Nyeri kelingking: tekanan saraf atau posisi tangan buruk.",
+      wrist: "Nyeri pergelangan: kemungkinan carpal tunnel syndrome."
+    }
+  },
+  en: {
+    judul: "Palm Scan",
+    pilih: "Place your palm in front of the camera",
+    peringatan: "⚠️ Educational purpose only.",
+    info: {
+      thumb: "Thumb pain: excessive phone use or tendon inflammation.",
+      index: "Index finger pain: joint overuse.",
+      center: "Palm center pain: muscle fatigue.",
+      base: "Palm base pain: incorrect grip posture.",
+      pinky: "Pinky pain: nerve pressure.",
+      wrist: "Wrist pain: possible carpal tunnel syndrome."
+    }
+  }
+};
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("judul").innerText = data[l].judul;
+  document.getElementById("pilih").innerText = data[l].pilih;
+  document.getElementById("peringatan").innerText = data[l].peringatan;
+  document.getElementById("hasil").innerText = "";
+}
+
+function info(area) {
+  document.getElementById("hasil").innerText = data[lang].info[area];
+}
+
+setLang("id");
+</script>
+
+</body>
+</html>
